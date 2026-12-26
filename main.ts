@@ -8,6 +8,11 @@ const entry =
 function assertWithinCap(line: string, cap: number): void {
   if (line.length > cap) throw new Error(`entry runs ${line.length} chars; the cap allows ${cap}`);
   if (line.includes("\n")) throw new Error("entry must stay on a single line");
+  // The gate is one sentence: exactly one full stop, and it ends the line.
+  const stops = line.split(".").length - 1;
+  if (stops !== 1 || !line.endsWith(".")) {
+    throw new Error(`entry must be a single sentence ending in a full stop, found ${stops}`);
+  }
 }
 assertWithinCap(entry, CHAR_CAP);
 mkdirSync("/output", { recursive: true });
